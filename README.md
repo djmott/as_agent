@@ -1,4 +1,4 @@
-# llamarag
+# Project
 
 CMake C++ application using vcpkg for dependency management.
 

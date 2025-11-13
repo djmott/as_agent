@@ -83,9 +83,9 @@ The agent must maintain the following three documents:
 
 ### Project Context
 
-- **Project Name**: llamarag
 - **Technology Stack**: CMake C++ application using vcpkg for dependency management
 - **Branch Naming**: Working branches follow `/bugfix/<name>` or `/features/<name>` patterns
+- **Project Name**: The project name is automatically derived from the folder name at build time
 
 ### Branch Protection Rules
 

@@ -1,11 +1,11 @@
 # Application Requirements
 
-This document describes the application requirements and behaviors for the llamarag project.
+This document describes the application requirements and behaviors for the project.
 
 ## Project Overview
 
-- **Project Name**: llamarag
 - **Technology Stack**: CMake C++ application using vcpkg for dependency management
+- **Project Name**: The project name is automatically derived from the folder name at build time
 
 ## Requirements
 
