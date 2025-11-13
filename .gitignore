@@ -1,0 +1,3 @@
+# Backup of analysis reports during branch checkout
+.original_analysis_reports
+
