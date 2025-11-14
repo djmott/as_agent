@@ -24,6 +24,18 @@ Before committing to any answer or action, the agent must:
 - The agent must NEVER attempt to access or modify physical hardware directly
 - If the agent detects that operations are not within a dev container, it must immediately stop and report this to the user
 
+#### Dev Container Configuration Responsibilities
+
+The agent must create and maintain a dev container configuration with the following requirements:
+
+- **Container Mapping**: The workspace must be mapped to `/workspace` in the dev container
+- **Tool Installation**: The agent must ensure the following tools are installed in the dev container:
+  - **Build Tools**: gcc, cmake, ninja-build
+  - **Static Analysis Tools**: cppcheck, clang-format, clang-tidy, cpplint (if available as package)
+  - **Dynamic Analysis Tools**: valgrind (memcheck, callgrind, cachegrind), sanitizers (ASAN, TSAN, LSAN, etc.)
+  - **Coverage Analysis Tools**: gcov, lcov
+  - **Performance Analysis Tools**: gperf, perf, valgrind profiling tools
+
 ## Document Maintenance Responsibilities
 
 ### Required Documents
@@ -83,6 +95,7 @@ The agent must maintain the following three documents:
 
 ### Project Context
 
+- **Application Name**: as_agent (AngelScript agent)
 - **Technology Stack**: CMake C++ application using vcpkg for dependency management
 - **Branch Naming**: Working branches follow `/bugfix/<name>` or `/features/<name>` patterns
 - **Project Name**: The project name is automatically derived from the folder name at build time
@@ -140,7 +153,7 @@ The agent must enforce the following branch protection rules:
      - **Static analysis issues**: Number of issues must decrease or maintain (compare cppcheck, clang-tidy reports)
      - **Dynamic analysis issues**: Memory leaks, thread errors, and undefined behavior must decrease or maintain (compare valgrind and sanitizer reports)
      - **Test results**: All tests must pass (compare CTest results)
-     - **Performance metrics**: Performance must improve or maintain (compare callgrind, cachegrind reports)
+     - **Performance metrics**: Performance must improve or maintain (compare gperf, perf, callgrind, cachegrind reports)
    - Ensure at least one metric shows measurable improvement
    - Reject the merge if no improvement is demonstrated
 
@@ -191,6 +204,44 @@ When committing a branch to git, the agent must:
 
 - Reports between branches may be analyzed to compare behavior between two branches
 - The agent should use these reports when validating merges and preventing regressions
+
+### CMake Module Management
+
+**CRITICAL**: The agent must manage CMake modules and ensure proper integration of analysis tools.
+
+#### CMake Modules Structure
+
+- The agent must maintain the `/cmake_modules` folder structure
+- The agent must ensure that `/cmake_modules` is appended to `CMAKE_MODULE_PATH` in `CMakeLists.txt`
+- The agent must verify that find modules are properly configured and functional
+
+#### Find Module Requirements
+
+- Each find module must maintain its own functionality specific to the tool
+- Find modules must be reusable across different projects
+- Find modules must create functions to register tests/instrumentation
+- Find modules must create additional CMake targets as needed
+- The agent must verify that find modules properly register their functionality
+
+### Analysis Tool Integration
+
+**CRITICAL**: The agent must ensure all analysis tools are properly integrated into the build system.
+
+#### Analysis Tool Targets
+
+- The agent must ensure all analysis tools have corresponding CMake targets
+- The agent must verify that analysis targets are created for each CMake binary
+- The agent must verify that build targets create test and build targets for:
+  - Static analysis (cppcheck, clang-format, clang-tidy, cpplint)
+  - Dynamic analysis (valgrind, sanitizers)
+  - Coverage analysis (gcov/lcov)
+  - Performance analysis (gperf, perf, valgrind profiling tools)
+
+#### Target Validation
+
+- The agent must verify that each analysis tool has corresponding build and test targets for all CMake binaries
+- The agent must ensure that static analysis targets cover all C++ projects
+- The agent must verify that all analysis tool targets are functional and properly integrated
 
 ---
 

@@ -1,10 +1,23 @@
-# Project
+# as_agent
+
+**as_agent** is an LLM over an AngelScript engine that permits generation and execution of AngelScript code.
 
 CMake C++ application using vcpkg for dependency management.
 
 ## Project Structure
 
 This project follows a gitflow workflow with strict branch protection rules.
+
+### Build System
+
+- **CMake**: Build system for compiling the application and tests
+- **vcpkg**: Dependency management
+- **GTest**: C++ unit testing framework
+- **CMake Modules**: The `/cmake_modules` folder is appended to `CMAKE_MODULE_PATH` in `CMakeLists.txt`
+  - Find modules locate static, dynamic, performance, and coverage analysis tools
+  - Each find module maintains its own functionality specific to the tool
+  - Find modules are reusable and create functions to register tests/instrumentation
+  - Find modules create additional CMake targets as needed
 
 ## Gitflow Workflow
 
@@ -36,12 +49,21 @@ Analysis reports are stored in `/analysis_reports/` at the root of the source re
       [report files]
 ```
 
+### Analysis Tool Categories
+
+The build system provides analysis targets for the following categories:
+
+- **Static Analysis**: cppcheck, clang-format, clang-tidy, cpplint
+- **Dynamic Analysis**: valgrind (memcheck, callgrind, cachegrind), sanitizers (ASAN, TSAN, LSAN, etc.)
+- **Coverage Analysis**: gcov/lcov
+- **Performance Analysis**: gperf, perf, valgrind profiling tools (callgrind, cachegrind)
+
 ### Report Workflow
 
 #### Generation
 
 - Analysis reports are generated during the build process in the build directory
-- Reports include static analysis, dynamic analysis, and coverage analysis results
+- Reports include static analysis, dynamic analysis, coverage analysis, and performance analysis results
 
 #### Branch Checkout
 
@@ -70,7 +92,54 @@ Reports between branches may be analyzed to compare behavior between two branche
 
 ## Setup Instructions
 
-*Setup instructions will be added here as the project structure is developed.*
+### Dev Container Setup
+
+The application runs in a dev container environment. The agent must create a dev container configuration with the following requirements:
+
+#### Container Configuration
+
+- Workspace must be mapped to `/workspace`
+
+#### Required Tools
+
+The dev container must include the following tools:
+
+**Build Tools:**
+- `gcc` - GNU Compiler Collection
+- `cmake` - Build system generator
+- `ninja-build` - Build system
+
+**Static Analysis Tools:**
+- `cppcheck` - Static analysis for C/C++ code
+- `clang-format` - Code formatter
+- `clang-tidy` - Static analysis and linting
+- `cpplint` - C++ style checker (if available as package)
+
+**Dynamic Analysis Tools:**
+- `valgrind` - Memory debugging and profiling
+  - `memcheck` - Memory error detector
+  - `callgrind` - Call-graph profiler
+  - `cachegrind` - Cache profiler
+- Sanitizers: ASAN (AddressSanitizer), TSAN (ThreadSanitizer), LSAN (LeakSanitizer), and other sanitizers
+
+**Coverage Analysis Tools:**
+- `gcov` - Coverage testing tool
+- `lcov` - Coverage report generator
+
+**Performance Analysis Tools:**
+- `gperf` - Performance profiler
+- `perf` - Linux performance analysis tool
+- `valgrind` profiling tools (callgrind, cachegrind)
+
+#### Build Targets
+
+The CMake build system creates test and build targets for each analysis tool:
+- Targets for static analysis over all CMake binaries
+- Targets for dynamic analysis
+- Targets for coverage analysis
+- Targets for performance analysis
+
+Each analysis tool has corresponding build and test targets for all CMake binaries.
 
 ---
 
