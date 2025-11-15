@@ -32,9 +32,9 @@ The agent must create and maintain a dev container configuration with the follow
 - **Tool Installation**: The agent must ensure the following tools are installed in the dev container:
   - **Build Tools**: gcc, cmake, ninja-build
   - **Static Analysis Tools**: cppcheck, clang-format, clang-tidy, cpplint (if available as package)
-  - **Dynamic Analysis Tools**: valgrind (memcheck, callgrind, cachegrind), sanitizers (ASAN, TSAN, LSAN, etc.)
+  - **Dynamic Analysis Tools**: valgrind (memcheck, callgrind, cachegrind, massif, helgrind, drd, exp-sgcheck, dhat, exp-bbv), sanitizers (ASAN, TSAN, LSAN, etc.)
   - **Coverage Analysis Tools**: gcov, lcov
-  - **Performance Analysis Tools**: gperf, perf, valgrind profiling tools
+  - **Performance Analysis Tools**: gprof, perf, valgrind profiling tools
 
 ## Document Maintenance Responsibilities
 
@@ -153,7 +153,7 @@ The agent must enforce the following branch protection rules:
      - **Static analysis issues**: Number of issues must decrease or maintain (compare cppcheck, clang-tidy reports)
      - **Dynamic analysis issues**: Memory leaks, thread errors, and undefined behavior must decrease or maintain (compare valgrind and sanitizer reports)
      - **Test results**: All tests must pass (compare CTest results)
-     - **Performance metrics**: Performance must improve or maintain (compare gperf, perf, callgrind, cachegrind reports)
+     - **Performance metrics**: Performance must improve or maintain (compare gprof, perf reports, callgrind, cachegrind reports)
    - Ensure at least one metric shows measurable improvement
    - Reject the merge if no improvement is demonstrated
 
@@ -223,6 +223,41 @@ When committing a branch to git, the agent must:
 - Find modules must create additional CMake targets as needed
 - The agent must verify that find modules properly register their functionality
 
+### Build Configuration Management
+
+**CRITICAL**: The agent must manage build configurations using a structured folder hierarchy.
+
+#### Build Directory Structure
+
+- All builds must be performed in `.build/<configuration>` subfolders
+- The configuration name is a matrix of: `<compiler>-<build_type>-<sanitizer_or_instrumentation>`
+- Examples of valid configuration names:
+  - `gcc-debug-coverage` (GCC compiler, Debug build type, Coverage instrumentation)
+  - `clang-release-asan` (Clang compiler, Release build type, AddressSanitizer)
+  - `gcc-debug-tsan` (GCC compiler, Debug build type, ThreadSanitizer)
+  - `clang-release` (Clang compiler, Release build type, no sanitizer/instrumentation)
+
+#### Build Configuration Requirements
+
+- The agent must ALWAYS use CMake presets for all builds
+- The agent must use `cmake --preset <preset-name>` to configure builds
+- The agent must use `cmake --build --preset <preset-name>` to build
+- All available presets are defined in `CMakePresets.json`
+- Configuration names must follow the pattern: `<compiler>-<build_type>-<sanitizer_or_instrumentation>`
+- The agent must ensure that each build configuration uses its designated `.build/<configuration>` folder (automatically handled by presets)
+- Build configurations should be clearly separated to avoid conflicts between different compiler, build type, and sanitizer combinations
+
+#### CMake Generator Selection
+
+**CRITICAL**: The agent must prioritize Ninja as the default CMake generator for all builds, with Make (Unix Makefiles) as fallback.
+
+- The agent must ALWAYS attempt to use Ninja generator first by specifying `-G Ninja` in cmake commands
+- The agent must check Ninja availability before builds using command checks like `which ninja` or `ninja --version`
+- If Ninja is not available, the agent must fallback to Make generator by specifying `-G "Unix Makefiles"`
+- For Windows MSVC environments, the agent must respect that MSVC uses Visual Studio generator and not attempt to override with Ninja unless MinGW is being used
+- All build commands and presets must prioritize Ninja usage to ensure consistent and fast builds
+- Generator selection logic must be documented in build scripts and preset configurations
+
 ### Analysis Tool Integration
 
 **CRITICAL**: The agent must ensure all analysis tools are properly integrated into the build system.
@@ -235,13 +270,58 @@ When committing a branch to git, the agent must:
   - Static analysis (cppcheck, clang-format, clang-tidy, cpplint)
   - Dynamic analysis (valgrind, sanitizers)
   - Coverage analysis (gcov/lcov)
-  - Performance analysis (gperf, perf, valgrind profiling tools)
+  - Performance analysis (gprof, perf, valgrind profiling tools)
 
 #### Target Validation
 
 - The agent must verify that each analysis tool has corresponding build and test targets for all CMake binaries
 - The agent must ensure that static analysis targets cover all C++ projects
 - The agent must verify that all analysis tool targets are functional and properly integrated
+
+#### Target Usage
+
+- The agent must ALWAYS use existing CMake targets for tests and analysis when they exist
+- The agent must use `cmake --build --target <target-name>` to execute analysis and test targets
+- The agent must use `ctest` or CMake test targets for running tests
+- The agent must NOT bypass CMake targets by invoking tools directly when targets are available
+
+### Using CMake Targets for Tests and Analysis
+
+**CRITICAL**: The agent must ALWAYS use existing CMake build targets when they exist for performing tests, analysis, and generating analysis reports.
+
+#### Target Usage Requirements
+
+- The agent must check for and use existing CMake targets before attempting to run tools directly
+- The agent must use `cmake --build --target <target-name>` or `cmake --build --preset <preset-name> --target <target-name>` to execute targets
+- The agent must use `ctest` or `cmake --build --target test` to run tests when CMake test targets exist
+- The agent must NOT invoke analysis tools directly (cppcheck, clang-tidy, valgrind, etc.) if corresponding CMake targets exist
+- The agent must use CMake targets for generating analysis reports when available
+
+#### Discovering Available Targets
+
+Before performing tests or analysis, the agent must:
+
+1. **List available targets**: Use `cmake --build --target help` or inspect the build directory to discover available targets
+2. **Identify test targets**: Look for targets like `test`, `check`, or targets specific to test executables
+3. **Identify analysis targets**: Look for targets related to static analysis, dynamic analysis, coverage, and performance analysis
+4. **Use appropriate targets**: Select and use the most specific target available for the task
+
+#### Target Categories
+
+The agent should prioritize using CMake targets in the following order:
+
+1. **Test Targets**: Use `test`, `check`, or specific test executable targets for running tests
+2. **Static Analysis Targets**: Use targets like `cppcheck`, `clang-tidy`, `clang-format-check`, etc. for static analysis
+3. **Dynamic Analysis Targets**: Use targets configured for valgrind, sanitizers, or other dynamic analysis tools
+4. **Coverage Targets**: Use targets like `coverage`, `gcov`, `lcov` for generating coverage reports
+5. **Performance Targets**: Use targets for performance profiling and analysis
+6. **Report Generation Targets**: Use targets specifically designed to generate and organize analysis reports
+
+#### Fallback Behavior
+
+- If no CMake target exists for a required operation, the agent may use tools directly, but must document this in the analysis reports
+- The agent must report when CMake targets are missing for expected functionality
+- The agent should suggest creating missing targets when gaps are identified
 
 ---
 

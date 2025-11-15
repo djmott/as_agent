@@ -4,6 +4,8 @@
 
 CMake C++ application using vcpkg for dependency management.
 
+> **⚠️ Dev Container Required**: This is **strictly a dev container project**. The application **MUST** be opened and developed within a dev container. Development outside the container is not supported. See [Development Containers](https://containers.dev/) for more information.
+
 ## Project Structure
 
 This project follows a gitflow workflow with strict branch protection rules.
@@ -43,20 +45,21 @@ This project follows a gitflow workflow with strict branch protection rules.
 Analysis reports are stored in `/analysis_reports/` at the root of the source repository. The structure follows:
 
 ```
-/analysis_reports/
-  <build configuration>/
-    <analysis tool>/
-      [report files]
+ /analysis_reports/
+   <build configuration>/
+     [report files]
 ```
+
+Where `<build configuration>` dynamically resolves to the active CMake build type (e.g., Debug, Release, gcc-debug-coverage), and report files are named after the analysis tool (e.g., `memcheck.txt`, `callgrind.txt`, etc.).
 
 ### Analysis Tool Categories
 
 The build system provides analysis targets for the following categories:
 
 - **Static Analysis**: cppcheck, clang-format, clang-tidy, cpplint
-- **Dynamic Analysis**: valgrind (memcheck, callgrind, cachegrind), sanitizers (ASAN, TSAN, LSAN, etc.)
+- **Dynamic Analysis**: valgrind (memcheck, callgrind, cachegrind, massif, helgrind, drd, exp-sgcheck, dhat, exp-bbv), sanitizers (ASAN, TSAN, LSAN, etc.)
 - **Coverage Analysis**: gcov/lcov
-- **Performance Analysis**: gperf, perf, valgrind profiling tools (callgrind, cachegrind)
+- **Performance Analysis**: gprof, perf, valgrind profiling tools (callgrind, cachegrind, massif, dhat, exp-bbv)
 
 ### Report Workflow
 
@@ -92,17 +95,17 @@ Reports between branches may be analyzed to compare behavior between two branche
 
 ## Setup Instructions
 
-### Dev Container Setup
+This project **MUST** be opened and developed within a dev container. See [Development Containers](https://containers.dev/) for information about dev containers.
 
-The application runs in a dev container environment. The agent must create a dev container configuration with the following requirements:
+### Opening the Project
 
-#### Container Configuration
+1. Open this project in a dev container-compatible editor (VS Code, GitHub Codespaces, etc.)
+2. The dev container will automatically configure the environment with all required tools
+3. The workspace is mapped to `/workspace` in the container
 
-- Workspace must be mapped to `/workspace`
+### Dev Container Configuration
 
-#### Required Tools
-
-The dev container must include the following tools:
+The dev container includes the following pre-configured tools:
 
 **Build Tools:**
 - `gcc` - GNU Compiler Collection
@@ -120,26 +123,126 @@ The dev container must include the following tools:
   - `memcheck` - Memory error detector
   - `callgrind` - Call-graph profiler
   - `cachegrind` - Cache profiler
+  - `massif` - Heap profiler
+  - `helgrind` - Thread error detector
+  - `drd` - Data race detector
+  - `exp-sgcheck` - Stack and global array overrun detector
+  - `dhat` - Dynamic heap analysis
+  - `exp-bbv` - Basic block vector analysis
 - Sanitizers: ASAN (AddressSanitizer), TSAN (ThreadSanitizer), LSAN (LeakSanitizer), and other sanitizers
 
 **Coverage Analysis Tools:**
 - `gcov` - Coverage testing tool
 - `lcov` - Coverage report generator
+- `gcovr` - Coverage report generator (alternative to lcov)
 
 **Performance Analysis Tools:**
-- `gperf` - Performance profiler
+- `gprof` - Performance profiler
 - `perf` - Linux performance analysis tool
 - `valgrind` profiling tools (callgrind, cachegrind)
 
-#### Build Targets
+## Building and Running
 
-The CMake build system creates test and build targets for each analysis tool:
-- Targets for static analysis over all CMake binaries
-- Targets for dynamic analysis
-- Targets for coverage analysis
-- Targets for performance analysis
+All building and running must occur within the dev container.
 
-Each analysis tool has corresponding build and test targets for all CMake binaries.
+### Building
+
+This project uses CMake presets defined in `CMakePresets.json`. All builds must use these presets.
+
+### CMake Generator Selection
+
+This project prioritizes the Ninja build system for all builds to ensure consistent and fast compilation. Presets default to using Ninja generator (-G Ninja) for GCC, Clang, and MinGW environments. If Ninja is not available, builds automatically fall back to Make generator (-G "Unix Makefiles").
+
+**Generator Priority:**
+1. Ninja (preferred for performance)
+2. Make (fallback)
+
+For Windows MSVC environments, Visual Studio generator is used appropriately. Ninja is not attempted for MSVC unless MinGW is being used.
+
+**Checking Ninja Availability:**
+Before building, you can verify Ninja installation:
+
+```bash
+which ninja
+# or
+ninja --version
+```
+
+If Ninja is not found, the build system will automatically use Make as fallback.
+
+**Configure and build using presets:**
+
+```bash
+# Configure the build
+cmake --preset <preset-name>
+
+# Build the project
+cmake --build --preset <preset-name>
+```
+
+**Available presets:**
+
+The project provides presets for various compiler, build type, and sanitizer combinations. Preset names follow the pattern: `<compiler>-<build_type>-<sanitizer_or_instrumentation>`
+
+Example presets:
+- `gcc-debug-coverage` - GCC compiler, Debug build type, Coverage instrumentation
+- `clang-release-asan` - Clang compiler, Release build type, AddressSanitizer
+- `gcc-debug-tsan` - GCC compiler, Debug build type, ThreadSanitizer
+- `clang-release` - Clang compiler, Release build type, no sanitizer/instrumentation
+
+**List all available presets:**
+
+```bash
+cmake --list-presets=configure
+cmake --list-presets=build
+```
+
+**Using CMake targets for tests and analysis:**
+
+The project provides CMake targets for running tests and generating analysis reports. Always use these targets when available:
+
+```bash
+# List available targets
+cmake --build --target help
+
+# Run tests
+ctest --preset <preset-name>
+# or
+cmake --build --preset <preset-name> --target test
+
+# Run analysis targets (examples)
+cmake --build --preset <preset-name> --target cppcheck
+cmake --build --preset <preset-name> --target clang-tidy
+cmake --build --preset <preset-name> --target coverage
+
+# Valgrind analysis targets
+cmake --build --preset <preset-name> --target valgrind_memcheck    # Memory error detection
+cmake --build --preset <preset-name> --target valgrind_callgrind   # Call-graph profiling
+cmake --build --preset <preset-name> --target valgrind_cachegrind  # Cache profiling
+cmake --build --preset <preset-name> --target valgrind_massif      # Heap profiling
+cmake --build --preset <preset-name> --target valgrind_helgrind    # Thread error detection
+cmake --build --preset <preset-name> --target valgrind_drd         # Data race detection
+cmake --build --preset <preset-name> --target valgrind_sgcheck     # Stack/global array overrun detection
+cmake --build --preset <preset-name> --target valgrind_dhat        # Dynamic heap analysis
+cmake --build --preset <preset-name> --target valgrind_bbv         # Basic block vector analysis
+
+# Generate coverage reports (after running tests with coverage build)
+# Using lcov:
+lcov --capture --directory . --output-file coverage.info
+lcov --remove coverage.info '/usr/*' '*/test*' --output-file coverage.filtered.info
+genhtml coverage.filtered.info --output-directory html-coverage-report
+
+# Using gcovr (alternative):
+gcovr --html --html-details --output coverage-report.html
+# Or for XML output:
+gcovr --xml --output coverage.xml
+```
+
+Builds are automatically placed in `.build/<configuration>` subfolders as specified by each preset.
+
+### Running
+
+Run the application from within the dev container after building.
 
 ---
 

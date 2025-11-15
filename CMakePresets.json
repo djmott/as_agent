@@ -1,0 +1,765 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 20,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "base-wsl-gcc",
+      "hidden": true,
+      "generator": "Ninja",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "gcc",
+        "CMAKE_CXX_COMPILER": "g++"
+      },
+      "environment": {
+        "VCPKG_ROOT": "/opt/vcpkg"
+      }
+    },
+    {
+      "name": "base-wsl-clang",
+      "hidden": true,
+      "generator": "Ninja",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang",
+        "CMAKE_CXX_COMPILER": "clang++"
+      },
+      "environment": {
+        "VCPKG_ROOT": "/opt/vcpkg"
+      }
+    },
+    {
+      "name": "base-linux-gcc",
+      "hidden": true,
+      "generator": "Ninja",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "gcc",
+        "CMAKE_CXX_COMPILER": "g++"
+      },
+      "environment": {
+        "VCPKG_ROOT": "/opt/vcpkg"
+      }
+    },
+    {
+      "name": "base-linux-clang",
+      "hidden": true,
+      "generator": "Ninja",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang",
+        "CMAKE_CXX_COMPILER": "clang++"
+      },
+      "environment": {
+        "VCPKG_ROOT": "/opt/vcpkg"
+      }
+    },
+    {
+      "name": "base-windows-msvc",
+      "hidden": true,
+      "generator": "Visual Studio 17 2022",
+      "architecture": {
+        "value": "x64",
+        "strategy": "external"
+      },
+      "environment": {}
+    },
+    {
+      "name": "base-windows-mingw",
+      "hidden": true,
+      "generator": "Ninja",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "gcc",
+        "CMAKE_CXX_COMPILER": "g++"
+      },
+      "toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+      "environment": {}
+    },
+    {
+      "name": "gcc-debug",
+      "inherits": "base-wsl-gcc",
+      "binaryDir": "${sourceDir}/.build/gcc-debug"
+    },
+    {
+      "name": "gcc-debug-coverage",
+      "inherits": "base-wsl-gcc",
+      "binaryDir": "${sourceDir}/.build/gcc-debug-coverage",
+      "cacheVariables": {
+        "CMAKE_CXX_FLAGS": "-fprofile-arcs -ftest-coverage",
+        "CMAKE_C_FLAGS": "-fprofile-arcs -ftest-coverage",
+        "CMAKE_EXE_LINKER_FLAGS": "-fprofile-arcs -ftest-coverage"
+      }
+    },
+    {
+      "name": "gcc-debug-asan",
+      "inherits": "base-wsl-gcc",
+      "binaryDir": "${sourceDir}/.build/gcc-debug-asan",
+      "cacheVariables": {
+        "CMAKE_CXX_FLAGS": "-fsanitize=address -fno-omit-frame-pointer",
+        "CMAKE_C_FLAGS": "-fsanitize=address -fno-omit-frame-pointer",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=address"
+      }
+    },
+    {
+      "name": "gcc-debug-tsan",
+      "inherits": "base-wsl-gcc",
+      "binaryDir": "${sourceDir}/.build/gcc-debug-tsan",
+      "cacheVariables": {
+        "CMAKE_CXX_FLAGS": "-fsanitize=thread",
+        "CMAKE_C_FLAGS": "-fsanitize=thread",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=thread"
+      }
+    },
+    {
+      "name": "gcc-debug-ubsan",
+      "inherits": "base-wsl-gcc",
+      "binaryDir": "${sourceDir}/.build/gcc-debug-ubsan",
+      "cacheVariables": {
+        "CMAKE_CXX_FLAGS": "-fsanitize=undefined -fno-omit-frame-pointer",
+        "CMAKE_C_FLAGS": "-fsanitize=undefined -fno-omit-frame-pointer",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=undefined"
+      }
+    },
+    {
+      "name": "gcc-debug-lsan",
+      "inherits": "base-wsl-gcc",
+      "binaryDir": "${sourceDir}/.build/gcc-debug-lsan",
+      "cacheVariables": {
+        "CMAKE_CXX_FLAGS": "-fsanitize=leak -fno-omit-frame-pointer",
+        "CMAKE_C_FLAGS": "-fsanitize=leak -fno-omit-frame-pointer",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=leak"
+      }
+    },
+    {
+      "name": "gcc-release",
+      "inherits": "base-wsl-gcc",
+      "binaryDir": "${sourceDir}/.build/gcc-release"
+    },
+    {
+      "name": "gcc-release-coverage",
+      "inherits": "base-wsl-gcc",
+      "binaryDir": "${sourceDir}/.build/gcc-release-coverage",
+      "cacheVariables": {
+        "CMAKE_CXX_FLAGS": "-fprofile-arcs -ftest-coverage",
+        "CMAKE_C_FLAGS": "-fprofile-arcs -ftest-coverage",
+        "CMAKE_EXE_LINKER_FLAGS": "-fprofile-arcs -ftest-coverage"
+      }
+    },
+    {
+      "name": "gcc-release-asan",
+      "inherits": "base-wsl-gcc",
+      "binaryDir": "${sourceDir}/.build/gcc-release-asan",
+      "cacheVariables": {
+        "CMAKE_CXX_FLAGS": "-fsanitize=address -fno-omit-frame-pointer",
+        "CMAKE_C_FLAGS": "-fsanitize=address -fno-omit-frame-pointer",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=address"
+      }
+    },
+    {
+      "name": "gcc-relwithdebinfo",
+      "inherits": "base-wsl-gcc",
+      "binaryDir": "${sourceDir}/.build/gcc-relwithdebinfo"
+    },
+    {
+      "name": "gcc-relwithdebinfo-coverage",
+      "inherits": "base-wsl-gcc",
+      "binaryDir": "${sourceDir}/.build/gcc-relwithdebinfo-coverage",
+      "cacheVariables": {
+        "CMAKE_CXX_FLAGS": "-fprofile-arcs -ftest-coverage",
+        "CMAKE_C_FLAGS": "-fprofile-arcs -ftest-coverage",
+        "CMAKE_EXE_LINKER_FLAGS": "-fprofile-arcs -ftest-coverage"
+      }
+    },
+    {
+      "name": "gcc-relwithdebinfo-asan",
+      "inherits": "base-wsl-gcc",
+      "binaryDir": "${sourceDir}/.build/gcc-relwithdebinfo-asan",
+      "cacheVariables": {
+        "CMAKE_CXX_FLAGS": "-fsanitize=address -fno-omit-frame-pointer",
+        "CMAKE_C_FLAGS": "-fsanitize=address -fno-omit-frame-pointer",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=address"
+      }
+    },
+    {
+      "name": "gcc-relminsize",
+      "inherits": "base-wsl-gcc",
+      "binaryDir": "${sourceDir}/.build/gcc-relminsize"
+    },
+    {
+      "name": "gcc-relminsize-coverage",
+      "inherits": "base-wsl-gcc",
+      "binaryDir": "${sourceDir}/.build/gcc-relminsize-coverage",
+      "cacheVariables": {
+        "CMAKE_CXX_FLAGS": "-fprofile-arcs -ftest-coverage",
+        "CMAKE_C_FLAGS": "-fprofile-arcs -ftest-coverage",
+        "CMAKE_EXE_LINKER_FLAGS": "-fprofile-arcs -ftest-coverage"
+      }
+    },
+    {
+      "name": "clang-debug",
+      "inherits": "base-wsl-clang",
+      "binaryDir": "${sourceDir}/.build/clang-debug"
+    },
+    {
+      "name": "clang-debug-coverage",
+      "inherits": "base-wsl-clang",
+      "binaryDir": "${sourceDir}/.build/clang-debug-coverage",
+      "cacheVariables": {
+        "CMAKE_CXX_FLAGS": "-fprofile-arcs -ftest-coverage",
+        "CMAKE_C_FLAGS": "-fprofile-arcs -ftest-coverage",
+        "CMAKE_EXE_LINKER_FLAGS": "-fprofile-arcs -ftest-coverage"
+      }
+    },
+    {
+      "name": "clang-debug-asan",
+      "inherits": "base-wsl-clang",
+      "binaryDir": "${sourceDir}/.build/clang-debug-asan",
+      "cacheVariables": {
+        "CMAKE_CXX_FLAGS": "-fsanitize=address -fno-omit-frame-pointer",
+        "CMAKE_C_FLAGS": "-fsanitize=address -fno-omit-frame-pointer",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=address"
+      }
+    },
+    {
+      "name": "clang-debug-tsan",
+      "inherits": "base-wsl-clang",
+      "binaryDir": "${sourceDir}/.build/clang-debug-tsan",
+      "cacheVariables": {
+        "CMAKE_CXX_FLAGS": "-fsanitize=thread",
+        "CMAKE_C_FLAGS": "-fsanitize=thread",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=thread"
+      }
+    },
+    {
+      "name": "clang-debug-ubsan",
+      "inherits": "base-wsl-clang",
+      "binaryDir": "${sourceDir}/.build/clang-debug-ubsan",
+      "cacheVariables": {
+        "CMAKE_CXX_FLAGS": "-fsanitize=undefined -fno-omit-frame-pointer",
+        "CMAKE_C_FLAGS": "-fsanitize=undefined -fno-omit-frame-pointer",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=undefined"
+      }
+    },
+    {
+      "name": "clang-debug-lsan",
+      "inherits": "base-wsl-clang",
+      "binaryDir": "${sourceDir}/.build/clang-debug-lsan",
+      "cacheVariables": {
+        "CMAKE_CXX_FLAGS": "-fsanitize=leak -fno-omit-frame-pointer",
+        "CMAKE_C_FLAGS": "-fsanitize=leak -fno-omit-frame-pointer",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=leak"
+      }
+    },
+    {
+      "name": "clang-release",
+      "inherits": "base-wsl-clang",
+      "binaryDir": "${sourceDir}/.build/clang-release"
+    },
+    {
+      "name": "clang-release-coverage",
+      "inherits": "base-wsl-clang",
+      "binaryDir": "${sourceDir}/.build/clang-release-coverage",
+      "cacheVariables": {
+        "CMAKE_CXX_FLAGS": "-fprofile-arcs -ftest-coverage",
+        "CMAKE_C_FLAGS": "-fprofile-arcs -ftest-coverage",
+        "CMAKE_EXE_LINKER_FLAGS": "-fprofile-arcs -ftest-coverage"
+      }
+    },
+    {
+      "name": "clang-release-asan",
+      "inherits": "base-wsl-clang",
+      "binaryDir": "${sourceDir}/.build/clang-release-asan",
+      "cacheVariables": {
+        "CMAKE_CXX_FLAGS": "-fsanitize=address -fno-omit-frame-pointer",
+        "CMAKE_C_FLAGS": "-fsanitize=address -fno-omit-frame-pointer",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=address"
+      }
+    },
+    {
+      "name": "clang-relwithdebinfo",
+      "inherits": "base-wsl-clang",
+      "binaryDir": "${sourceDir}/.build/clang-relwithdebinfo"
+    },
+    {
+      "name": "clang-relwithdebinfo-coverage",
+      "inherits": "base-wsl-clang",
+      "binaryDir": "${sourceDir}/.build/clang-relwithdebinfo-coverage",
+      "cacheVariables": {
+        "CMAKE_CXX_FLAGS": "-fprofile-arcs -ftest-coverage",
+        "CMAKE_C_FLAGS": "-fprofile-arcs -ftest-coverage",
+        "CMAKE_EXE_LINKER_FLAGS": "-fprofile-arcs -ftest-coverage"
+      }
+    },
+    {
+      "name": "clang-relwithdebinfo-asan",
+      "inherits": "base-wsl-clang",
+      "binaryDir": "${sourceDir}/.build/clang-relwithdebinfo-asan",
+      "cacheVariables": {
+        "CMAKE_CXX_FLAGS": "-fsanitize=address -fno-omit-frame-pointer",
+        "CMAKE_C_FLAGS": "-fsanitize=address -fno-omit-frame-pointer",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=address"
+      }
+    },
+    {
+      "name": "clang-relminsize",
+      "inherits": "base-wsl-clang",
+      "binaryDir": "${sourceDir}/.build/clang-relminsize"
+    },
+    {
+      "name": "clang-relminsize-coverage",
+      "inherits": "base-wsl-clang",
+      "binaryDir": "${sourceDir}/.build/clang-relminsize-coverage",
+      "cacheVariables": {
+        "CMAKE_CXX_FLAGS": "-fprofile-arcs -ftest-coverage",
+        "CMAKE_C_FLAGS": "-fprofile-arcs -ftest-coverage",
+        "CMAKE_EXE_LINKER_FLAGS": "-fprofile-arcs -ftest-coverage"
+      }
+    },
+    {
+      "name": "msvc-debug",
+      "inherits": "base-windows-msvc",
+      "binaryDir": "${sourceDir}/.build/msvc-debug"
+    },
+    {
+      "name": "msvc-debug-coverage",
+      "inherits": "base-windows-msvc",
+      "binaryDir": "${sourceDir}/.build/msvc-debug-coverage",
+      "cacheVariables": {
+        "CMAKE_CXX_FLAGS": "/Zi /JMC",
+        "CMAKE_C_FLAGS": "/Zi /JMC"
+      }
+    },
+    {
+      "name": "msvc-release",
+      "inherits": "base-windows-msvc",
+      "binaryDir": "${sourceDir}/.build/msvc-release"
+    },
+    {
+      "name": "msvc-release-coverage",
+      "inherits": "base-windows-msvc",
+      "binaryDir": "${sourceDir}/.build/msvc-release-coverage",
+      "cacheVariables": {
+        "CMAKE_CXX_FLAGS": "/Zi /JMC",
+        "CMAKE_C_FLAGS": "/Zi /JMC"
+      }
+    },
+    {
+      "name": "msvc-relwithdebinfo",
+      "inherits": "base-windows-msvc",
+      "binaryDir": "${sourceDir}/.build/msvc-relwithdebinfo"
+    },
+    {
+      "name": "msvc-relwithdebinfo-coverage",
+      "inherits": "base-windows-msvc",
+      "binaryDir": "${sourceDir}/.build/msvc-relwithdebinfo-coverage",
+      "cacheVariables": {
+        "CMAKE_CXX_FLAGS": "/Zi /JMC",
+        "CMAKE_C_FLAGS": "/Zi /JMC"
+      }
+    },
+    {
+      "name": "msvc-relminsize",
+      "inherits": "base-windows-msvc",
+      "binaryDir": "${sourceDir}/.build/msvc-relminsize"
+    },
+    {
+      "name": "msvc-relminsize-coverage",
+      "inherits": "base-windows-msvc",
+      "binaryDir": "${sourceDir}/.build/msvc-relminsize-coverage",
+      "cacheVariables": {
+        "CMAKE_CXX_FLAGS": "/Zi /JMC",
+        "CMAKE_C_FLAGS": "/Zi /JMC"
+      }
+    },
+    {
+      "name": "mingw-debug",
+      "inherits": "base-windows-mingw",
+      "binaryDir": "${sourceDir}/.build/mingw-debug"
+    },
+    {
+      "name": "mingw-debug-coverage",
+      "inherits": "base-windows-mingw",
+      "binaryDir": "${sourceDir}/.build/mingw-debug-coverage",
+      "cacheVariables": {
+        "CMAKE_CXX_FLAGS": "-fprofile-arcs -ftest-coverage",
+        "CMAKE_C_FLAGS": "-fprofile-arcs -ftest-coverage",
+        "CMAKE_EXE_LINKER_FLAGS": "-fprofile-arcs -ftest-coverage"
+      }
+    },
+    {
+      "name": "mingw-debug-asan",
+      "inherits": "base-windows-mingw",
+      "binaryDir": "${sourceDir}/.build/mingw-debug-asan",
+      "cacheVariables": {
+        "CMAKE_CXX_FLAGS": "-fsanitize=address -fno-omit-frame-pointer",
+        "CMAKE_C_FLAGS": "-fsanitize=address -fno-omit-frame-pointer",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=address"
+      }
+    },
+    {
+      "name": "mingw-debug-ubsan",
+      "inherits": "base-windows-mingw",
+      "binaryDir": "${sourceDir}/.build/mingw-debug-ubsan",
+      "cacheVariables": {
+        "CMAKE_CXX_FLAGS": "-fsanitize=undefined -fno-omit-frame-pointer",
+        "CMAKE_C_FLAGS": "-fsanitize=undefined -fno-omit-frame-pointer",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=undefined"
+      }
+    },
+    {
+      "name": "mingw-release",
+      "inherits": "base-windows-mingw",
+      "binaryDir": "${sourceDir}/.build/mingw-release"
+    },
+    {
+      "name": "mingw-release-coverage",
+      "inherits": "base-windows-mingw",
+      "binaryDir": "${sourceDir}/.build/mingw-release-coverage",
+      "cacheVariables": {
+        "CMAKE_CXX_FLAGS": "-fprofile-arcs -ftest-coverage",
+        "CMAKE_C_FLAGS": "-fprofile-arcs -ftest-coverage",
+        "CMAKE_EXE_LINKER_FLAGS": "-fprofile-arcs -ftest-coverage"
+      }
+    },
+    {
+      "name": "mingw-release-asan",
+      "inherits": "base-windows-mingw",
+      "binaryDir": "${sourceDir}/.build/mingw-release-asan",
+      "cacheVariables": {
+        "CMAKE_CXX_FLAGS": "-fsanitize=address -fno-omit-frame-pointer",
+        "CMAKE_C_FLAGS": "-fsanitize=address -fno-omit-frame-pointer",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=address"
+      }
+    },
+    {
+      "name": "mingw-relwithdebinfo",
+      "inherits": "base-windows-mingw",
+      "binaryDir": "${sourceDir}/.build/mingw-relwithdebinfo"
+    },
+    {
+      "name": "mingw-relwithdebinfo-coverage",
+      "inherits": "base-windows-mingw",
+      "binaryDir": "${sourceDir}/.build/mingw-relwithdebinfo-coverage",
+      "cacheVariables": {
+        "CMAKE_CXX_FLAGS": "-fprofile-arcs -ftest-coverage",
+        "CMAKE_C_FLAGS": "-fprofile-arcs -ftest-coverage",
+        "CMAKE_EXE_LINKER_FLAGS": "-fprofile-arcs -ftest-coverage"
+      }
+    },
+    {
+      "name": "mingw-relwithdebinfo-asan",
+      "inherits": "base-windows-mingw",
+      "binaryDir": "${sourceDir}/.build/mingw-relwithdebinfo-asan",
+      "cacheVariables": {
+        "CMAKE_CXX_FLAGS": "-fsanitize=address -fno-omit-frame-pointer",
+        "CMAKE_C_FLAGS": "-fsanitize=address -fno-omit-frame-pointer",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=address"
+      }
+    },
+    {
+      "name": "mingw-relminsize",
+      "inherits": "base-windows-mingw",
+      "binaryDir": "${sourceDir}/.build/mingw-relminsize"
+    },
+    {
+      "name": "mingw-relminsize-coverage",
+      "inherits": "base-windows-mingw",
+      "binaryDir": "${sourceDir}/.build/mingw-relminsize-coverage",
+      "cacheVariables": {
+        "CMAKE_CXX_FLAGS": "-fprofile-arcs -ftest-coverage",
+        "CMAKE_C_FLAGS": "-fprofile-arcs -ftest-coverage",
+        "CMAKE_EXE_LINKER_FLAGS": "-fprofile-arcs -ftest-coverage"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "gcc-debug",
+      "displayName": "GCC Debug",
+      "configurePreset": "gcc-debug",
+      "configuration": "Debug"
+    },
+    {
+      "name": "gcc-debug-coverage",
+      "displayName": "GCC Debug Coverage",
+      "configurePreset": "gcc-debug-coverage",
+      "configuration": "Debug"
+    },
+    {
+      "name": "gcc-debug-asan",
+      "displayName": "GCC Debug ASAN",
+      "configurePreset": "gcc-debug-asan",
+      "configuration": "Debug"
+    },
+    {
+      "name": "gcc-debug-tsan",
+      "displayName": "GCC Debug TSAN",
+      "configurePreset": "gcc-debug-tsan",
+      "configuration": "Debug"
+    },
+    {
+      "name": "gcc-debug-ubsan",
+      "displayName": "GCC Debug UBSAN",
+      "configurePreset": "gcc-debug-ubsan",
+      "configuration": "Debug"
+    },
+    {
+      "name": "gcc-debug-lsan",
+      "displayName": "GCC Debug LSAN",
+      "configurePreset": "gcc-debug-lsan",
+      "configuration": "Debug"
+    },
+    {
+      "name": "gcc-release",
+      "displayName": "GCC Release",
+      "configurePreset": "gcc-release",
+      "configuration": "Release"
+    },
+    {
+      "name": "gcc-release-coverage",
+      "displayName": "GCC Release Coverage",
+      "configurePreset": "gcc-release-coverage",
+      "configuration": "Release"
+    },
+    {
+      "name": "gcc-release-asan",
+      "displayName": "GCC Release ASAN",
+      "configurePreset": "gcc-release-asan",
+      "configuration": "Release"
+    },
+    {
+      "name": "gcc-relwithdebinfo",
+      "displayName": "GCC RelWithDebInfo",
+      "configurePreset": "gcc-relwithdebinfo",
+      "configuration": "RelWithDebInfo"
+    },
+    {
+      "name": "gcc-relwithdebinfo-coverage",
+      "displayName": "GCC RelWithDebInfo Coverage",
+      "configurePreset": "gcc-relwithdebinfo-coverage",
+      "configuration": "RelWithDebInfo"
+    },
+    {
+      "name": "gcc-relwithdebinfo-asan",
+      "displayName": "GCC RelWithDebInfo ASAN",
+      "configurePreset": "gcc-relwithdebinfo-asan",
+      "configuration": "RelWithDebInfo"
+    },
+    {
+      "name": "gcc-relminsize",
+      "displayName": "GCC RelMinSize",
+      "configurePreset": "gcc-relminsize",
+      "configuration": "MinSizeRel"
+    },
+    {
+      "name": "gcc-relminsize-coverage",
+      "displayName": "GCC RelMinSize Coverage",
+      "configurePreset": "gcc-relminsize-coverage",
+      "configuration": "MinSizeRel"
+    },
+    {
+      "name": "clang-debug",
+      "displayName": "Clang Debug",
+      "configurePreset": "clang-debug",
+      "configuration": "Debug"
+    },
+    {
+      "name": "clang-debug-coverage",
+      "displayName": "Clang Debug Coverage",
+      "configurePreset": "clang-debug-coverage",
+      "configuration": "Debug"
+    },
+    {
+      "name": "clang-debug-asan",
+      "displayName": "Clang Debug ASAN",
+      "configurePreset": "clang-debug-asan",
+      "configuration": "Debug"
+    },
+    {
+      "name": "clang-debug-tsan",
+      "displayName": "Clang Debug TSAN",
+      "configurePreset": "clang-debug-tsan",
+      "configuration": "Debug"
+    },
+    {
+      "name": "clang-debug-ubsan",
+      "displayName": "Clang Debug UBSAN",
+      "configurePreset": "clang-debug-ubsan",
+      "configuration": "Debug"
+    },
+    {
+      "name": "clang-debug-lsan",
+      "displayName": "Clang Debug LSAN",
+      "configurePreset": "clang-debug-lsan",
+      "configuration": "Debug"
+    },
+    {
+      "name": "clang-release",
+      "displayName": "Clang Release",
+      "configurePreset": "clang-release",
+      "configuration": "Release"
+    },
+    {
+      "name": "clang-release-coverage",
+      "displayName": "Clang Release Coverage",
+      "configurePreset": "clang-release-coverage",
+      "configuration": "Release"
+    },
+    {
+      "name": "clang-release-asan",
+      "displayName": "Clang Release ASAN",
+      "configurePreset": "clang-release-asan",
+      "configuration": "Release"
+    },
+    {
+      "name": "clang-relwithdebinfo",
+      "displayName": "Clang RelWithDebInfo",
+      "configurePreset": "clang-relwithdebinfo",
+      "configuration": "RelWithDebInfo"
+    },
+    {
+      "name": "clang-relwithdebinfo-coverage",
+      "displayName": "Clang RelWithDebInfo Coverage",
+      "configurePreset": "clang-relwithdebinfo-coverage",
+      "configuration": "RelWithDebInfo"
+    },
+    {
+      "name": "clang-relwithdebinfo-asan",
+      "displayName": "Clang RelWithDebInfo ASAN",
+      "configurePreset": "clang-relwithdebinfo-asan",
+      "configuration": "RelWithDebInfo"
+    },
+    {
+      "name": "clang-relminsize",
+      "displayName": "Clang RelMinSize",
+      "configurePreset": "clang-relminsize",
+      "configuration": "MinSizeRel"
+    },
+    {
+      "name": "clang-relminsize-coverage",
+      "displayName": "Clang RelMinSize Coverage",
+      "configurePreset": "clang-relminsize-coverage",
+      "configuration": "MinSizeRel"
+    },
+    {
+      "name": "msvc-debug",
+      "displayName": "MSVC Debug",
+      "configurePreset": "msvc-debug",
+      "configuration": "Debug"
+    },
+    {
+      "name": "msvc-debug-coverage",
+      "displayName": "MSVC Debug Coverage",
+      "configurePreset": "msvc-debug-coverage",
+      "configuration": "Debug"
+    },
+    {
+      "name": "msvc-release",
+      "displayName": "MSVC Release",
+      "configurePreset": "msvc-release",
+      "configuration": "Release"
+    },
+    {
+      "name": "msvc-release-coverage",
+      "displayName": "MSVC Release Coverage",
+      "configurePreset": "msvc-release-coverage",
+      "configuration": "Release"
+    },
+    {
+      "name": "msvc-relwithdebinfo",
+      "displayName": "MSVC RelWithDebInfo",
+      "configurePreset": "msvc-relwithdebinfo",
+      "configuration": "RelWithDebInfo"
+    },
+    {
+      "name": "msvc-relwithdebinfo-coverage",
+      "displayName": "MSVC RelWithDebInfo Coverage",
+      "configurePreset": "msvc-relwithdebinfo-coverage",
+      "configuration": "RelWithDebInfo"
+    },
+    {
+      "name": "msvc-relminsize",
+      "displayName": "MSVC RelMinSize",
+      "configurePreset": "msvc-relminsize",
+      "configuration": "MinSizeRel"
+    },
+    {
+      "name": "msvc-relminsize-coverage",
+      "displayName": "MSVC RelMinSize Coverage",
+      "configurePreset": "msvc-relminsize-coverage",
+      "configuration": "MinSizeRel"
+    },
+    {
+      "name": "mingw-debug",
+      "displayName": "MINGW Debug",
+      "configurePreset": "mingw-debug",
+      "configuration": "Debug"
+    },
+    {
+      "name": "mingw-debug-coverage",
+      "displayName": "MINGW Debug Coverage",
+      "configurePreset": "mingw-debug-coverage",
+      "configuration": "Debug"
+    },
+    {
+      "name": "mingw-debug-asan",
+      "displayName": "MINGW Debug ASAN",
+      "configurePreset": "mingw-debug-asan",
+      "configuration": "Debug"
+    },
+    {
+      "name": "mingw-debug-ubsan",
+      "displayName": "MINGW Debug UBSAN",
+      "configurePreset": "mingw-debug-ubsan",
+      "configuration": "Debug"
+    },
+    {
+      "name": "mingw-release",
+      "displayName": "MINGW Release",
+      "configurePreset": "mingw-release",
+      "configuration": "Release"
+    },
+    {
+      "name": "mingw-release-coverage",
+      "displayName": "MINGW Release Coverage",
+      "configurePreset": "mingw-release-coverage",
+      "configuration": "Release"
+    },
+    {
+      "name": "mingw-release-asan",
+      "displayName": "MINGW Release ASAN",
+      "configurePreset": "mingw-release-asan",
+      "configuration": "Release"
+    },
+    {
+      "name": "mingw-relwithdebinfo",
+      "displayName": "MINGW RelWithDebInfo",
+      "configurePreset": "mingw-relwithdebinfo",
+      "configuration": "RelWithDebInfo"
+    },
+    {
+      "name": "mingw-relwithdebinfo-coverage",
+      "displayName": "MINGW RelWithDebInfo Coverage",
+      "configurePreset": "mingw-relwithdebinfo-coverage",
+      "configuration": "RelWithDebInfo"
+    },
+    {
+      "name": "mingw-relwithdebinfo-asan",
+      "displayName": "MINGW RelWithDebInfo ASAN",
+      "configurePreset": "mingw-relwithdebinfo-asan",
+      "configuration": "RelWithDebInfo"
+    },
+    {
+      "name": "mingw-relminsize",
+      "displayName": "MINGW RelMinSize",
+      "configurePreset": "mingw-relminsize",
+      "configuration": "MinSizeRel"
+    },
+    {
+      "name": "mingw-relminsize-coverage",
+      "displayName": "MINGW RelMinSize Coverage",
+      "configurePreset": "mingw-relminsize-coverage",
+      "configuration": "MinSizeRel"
+    }
+  ]
+}

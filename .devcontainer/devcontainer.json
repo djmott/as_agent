@@ -1,0 +1,45 @@
+{
+	"name": "as_agent Development Container",
+
+	// Use pre-built image directly - no Dockerfile required
+	"image": "mcr.microsoft.com/devcontainers/cpp:1-ubuntu-22.04",
+
+	// Workspace folder mapping
+	"workspaceFolder": "/workspace",
+	"workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+	"mounts": [
+		"source=c:/vcpkg,target=/opt/vcpkg,type=bind"
+	],
+
+	// Install required tools
+	"postCreateCommand": "bash .devcontainer/post-create.sh",
+
+	// Remote user
+	"remoteUser": "vscode",
+
+	// Container environment variables
+	"containerEnv": {
+		"CC": "gcc",
+		"CXX": "g++"
+	},
+
+	// VS Code settings
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"ms-vscode.cpptools",
+				"ms-vscode.cmake-tools",
+				"twxs.cmake",
+				"notskm.clang-tidy"
+			],
+			"settings": {
+				"C_Cpp.default.compilerPath": "/usr/bin/gcc",
+				"C_Cpp.default.cppStandard": "c++17",
+				"C_Cpp.default.intelliSenseMode": "linux-gcc-x64",
+				"cmake.configureOnOpen": true,
+				"cmake.buildDirectory": "${workspaceFolder}/build"
+			}
+		}
+	}
+}
+

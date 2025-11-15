@@ -50,7 +50,7 @@ This document describes the application requirements and behaviors for the proje
 
 #### Performance Analysis
 
-- **gperf**: Performance profiler
+- **gprof**: Performance profiler
 - **perf**: Linux performance analysis tool
 - **valgrind profiling tools**: callgrind, cachegrind
 

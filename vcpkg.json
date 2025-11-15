@@ -1,0 +1,8 @@
+{
+    "dependencies": [
+      "angelscript",
+      "gflags",
+      "gtest",
+      "llama-cpp"
+    ]
+}

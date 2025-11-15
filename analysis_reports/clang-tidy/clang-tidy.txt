@@ -1,0 +1,3 @@
+/workspace/src/tests/main.cpp:1:10: error: 'gtest/gtest.h' file not found [clang-diagnostic-error]
+#include <gtest/gtest.h>
+         ^~~~~~~~~~~~~~~

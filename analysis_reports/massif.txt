@@ -1,0 +1,833 @@
+desc: --massif-out-file=/workspace/analysis_reports//massif.txt
+cmd: /workspace/.build/clang-release/src/as_agent_tests
+time_unit: i
+#-----------
+snapshot=0
+#-----------
+time=0
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=1
+#-----------
+time=2302626
+mem_heap_B=72704
+mem_heap_extra_B=8
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=2
+#-----------
+time=2423703
+mem_heap_B=72734
+mem_heap_extra_B=18
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=3
+#-----------
+time=2428543
+mem_heap_B=72742
+mem_heap_extra_B=34
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=4
+#-----------
+time=2436752
+mem_heap_B=73841
+mem_heap_extra_B=159
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=5
+#-----------
+time=2441116
+mem_heap_B=73873
+mem_heap_extra_B=167
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=6
+#-----------
+time=2457046
+mem_heap_B=74137
+mem_heap_extra_B=183
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=7
+#-----------
+time=2465371
+mem_heap_B=74321
+mem_heap_extra_B=231
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=8
+#-----------
+time=2471467
+mem_heap_B=74353
+mem_heap_extra_B=239
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=9
+#-----------
+time=2478344
+mem_heap_B=74449
+mem_heap_extra_B=247
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=10
+#-----------
+time=2486261
+mem_heap_B=74369
+mem_heap_extra_B=239
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=11
+#-----------
+time=2491494
+mem_heap_B=74631
+mem_heap_extra_B=321
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=12
+#-----------
+time=2497322
+mem_heap_B=75035
+mem_heap_extra_B=325
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=13
+#-----------
+time=2509328
+mem_heap_B=75548
+mem_heap_extra_B=348
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=14
+#-----------
+time=2515949
+mem_heap_B=75579
+mem_heap_extra_B=357
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=15
+#-----------
+time=2520760
+mem_heap_B=75624
+mem_heap_extra_B=368
+mem_stacks_B=0
+heap_tree=detailed
+n2: 75624 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 72704 0x4901939: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+  n1: 72704 0x400647D: call_init.part.0 (dl-init.c:70)
+   n1: 72704 0x4006567: call_init (dl-init.c:33)
+    n1: 72704 0x4006567: _dl_init (dl-init.c:117)
+     n0: 72704 0x40202C9: ??? (in /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2)
+ n0: 2920 in 21 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=16
+#-----------
+time=2523860
+mem_heap_B=75080
+mem_heap_extra_B=336
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=17
+#-----------
+time=2531608
+mem_heap_B=75593
+mem_heap_extra_B=359
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=18
+#-----------
+time=2536708
+mem_heap_B=75035
+mem_heap_extra_B=325
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=19
+#-----------
+time=2545639
+mem_heap_B=75599
+mem_heap_extra_B=369
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=20
+#-----------
+time=2551000
+mem_heap_B=75035
+mem_heap_extra_B=325
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=21
+#-----------
+time=2558938
+mem_heap_B=75097
+mem_heap_extra_B=343
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=22
+#-----------
+time=2564626
+mem_heap_B=75092
+mem_heap_extra_B=340
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=23
+#-----------
+time=2572691
+mem_heap_B=75636
+mem_heap_extra_B=372
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=24
+#-----------
+time=2579221
+mem_heap_B=75094
+mem_heap_extra_B=338
+mem_stacks_B=0
+heap_tree=detailed
+n2: 75094 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 72704 0x4901939: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+  n1: 72704 0x400647D: call_init.part.0 (dl-init.c:70)
+   n1: 72704 0x4006567: call_init (dl-init.c:33)
+    n1: 72704 0x4006567: _dl_init (dl-init.c:117)
+     n0: 72704 0x40202C9: ??? (in /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2)
+ n0: 2390 in 21 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=25
+#-----------
+time=2589828
+mem_heap_B=75035
+mem_heap_extra_B=325
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=26
+#-----------
+time=2598629
+mem_heap_B=75593
+mem_heap_extra_B=359
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=27
+#-----------
+time=2604306
+mem_heap_B=75548
+mem_heap_extra_B=348
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=28
+#-----------
+time=2611310
+mem_heap_B=75593
+mem_heap_extra_B=359
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=29
+#-----------
+time=2618104
+mem_heap_B=75066
+mem_heap_extra_B=334
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=30
+#-----------
+time=2625992
+mem_heap_B=75066
+mem_heap_extra_B=334
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=31
+#-----------
+time=2631101
+mem_heap_B=75097
+mem_heap_extra_B=343
+mem_stacks_B=0
+heap_tree=detailed
+n2: 75097 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 72704 0x4901939: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+  n1: 72704 0x400647D: call_init.part.0 (dl-init.c:70)
+   n1: 72704 0x4006567: call_init (dl-init.c:33)
+    n1: 72704 0x4006567: _dl_init (dl-init.c:117)
+     n0: 72704 0x40202C9: ??? (in /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2)
+ n0: 2393 in 21 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=32
+#-----------
+time=2636895
+mem_heap_B=75621
+mem_heap_extra_B=363
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=33
+#-----------
+time=2642122
+mem_heap_B=75621
+mem_heap_extra_B=363
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=34
+#-----------
+time=2652308
+mem_heap_B=75066
+mem_heap_extra_B=334
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=35
+#-----------
+time=2657417
+mem_heap_B=75097
+mem_heap_extra_B=343
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=36
+#-----------
+time=2665913
+mem_heap_B=75097
+mem_heap_extra_B=343
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=37
+#-----------
+time=2675718
+mem_heap_B=75581
+mem_heap_extra_B=371
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=38
+#-----------
+time=2686493
+mem_heap_B=75581
+mem_heap_extra_B=371
+mem_stacks_B=0
+heap_tree=detailed
+n2: 75581 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 72704 0x4901939: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+  n1: 72704 0x400647D: call_init.part.0 (dl-init.c:70)
+   n1: 72704 0x4006567: call_init (dl-init.c:33)
+    n1: 72704 0x4006567: _dl_init (dl-init.c:117)
+     n0: 72704 0x40202C9: ??? (in /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2)
+ n0: 2877 in 21 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=39
+#-----------
+time=2692117
+mem_heap_B=75583
+mem_heap_extra_B=369
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=40
+#-----------
+time=2697344
+mem_heap_B=75583
+mem_heap_extra_B=369
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=41
+#-----------
+time=2707024
+mem_heap_B=75097
+mem_heap_extra_B=343
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=42
+#-----------
+time=2712821
+mem_heap_B=75633
+mem_heap_extra_B=367
+mem_stacks_B=0
+heap_tree=detailed
+n2: 75633 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 72704 0x4901939: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+  n1: 72704 0x400647D: call_init.part.0 (dl-init.c:70)
+   n1: 72704 0x4006567: call_init (dl-init.c:33)
+    n1: 72704 0x4006567: _dl_init (dl-init.c:117)
+     n0: 72704 0x40202C9: ??? (in /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2)
+ n0: 2929 in 21 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=43
+#-----------
+time=2718048
+mem_heap_B=75633
+mem_heap_extra_B=367
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=44
+#-----------
+time=2724394
+mem_heap_B=75676
+mem_heap_extra_B=380
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=45
+#-----------
+time=2734704
+mem_heap_B=75097
+mem_heap_extra_B=343
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=46
+#-----------
+time=2744936
+mem_heap_B=75595
+mem_heap_extra_B=357
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=47
+#-----------
+time=2752662
+mem_heap_B=75593
+mem_heap_extra_B=359
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=48
+#-----------
+time=2757889
+mem_heap_B=75593
+mem_heap_extra_B=359
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=49
+#-----------
+time=2765610
+mem_heap_B=75593
+mem_heap_extra_B=359
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=50
+#-----------
+time=2770837
+mem_heap_B=75593
+mem_heap_extra_B=359
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=51
+#-----------
+time=2774128
+mem_heap_B=75125
+mem_heap_extra_B=347
+mem_stacks_B=0
+heap_tree=detailed
+n2: 75125 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 72704 0x4901939: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+  n1: 72704 0x400647D: call_init.part.0 (dl-init.c:70)
+   n1: 72704 0x4006567: call_init (dl-init.c:33)
+    n1: 72704 0x4006567: _dl_init (dl-init.c:117)
+     n0: 72704 0x40202C9: ??? (in /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2)
+ n0: 2421 in 21 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=52
+#-----------
+time=2777710
+mem_heap_B=74674
+mem_heap_extra_B=318
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=53
+#-----------
+time=2782400
+mem_heap_B=75097
+mem_heap_extra_B=343
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=54
+#-----------
+time=2786153
+mem_heap_B=75035
+mem_heap_extra_B=325
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=55
+#-----------
+time=2790703
+mem_heap_B=75649
+mem_heap_extra_B=367
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=56
+#-----------
+time=2796671
+mem_heap_B=74808
+mem_heap_extra_B=344
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=57
+#-----------
+time=2800191
+mem_heap_B=74808
+mem_heap_extra_B=344
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=58
+#-----------
+time=2804091
+mem_heap_B=74872
+mem_heap_extra_B=360
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=59
+#-----------
+time=2807429
+mem_heap_B=74832
+mem_heap_extra_B=360
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=60
+#-----------
+time=2810707
+mem_heap_B=74896
+mem_heap_extra_B=368
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=61
+#-----------
+time=2815000
+mem_heap_B=74896
+mem_heap_extra_B=368
+mem_stacks_B=0
+heap_tree=detailed
+n2: 74896 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 72704 0x4901939: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+  n1: 72704 0x400647D: call_init.part.0 (dl-init.c:70)
+   n1: 72704 0x4006567: call_init (dl-init.c:33)
+    n1: 72704 0x4006567: _dl_init (dl-init.c:117)
+     n0: 72704 0x40202C9: ??? (in /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2)
+ n0: 2192 in 22 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=62
+#-----------
+time=2823018
+mem_heap_B=74903
+mem_heap_extra_B=361
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=63
+#-----------
+time=2829568
+mem_heap_B=74903
+mem_heap_extra_B=361
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=64
+#-----------
+time=2832808
+mem_heap_B=74808
+mem_heap_extra_B=344
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=65
+#-----------
+time=2845955
+mem_heap_B=78872
+mem_heap_extra_B=344
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=66
+#-----------
+time=2854354
+mem_heap_B=79264
+mem_heap_extra_B=360
+mem_stacks_B=0
+heap_tree=peak
+n3: 79264 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 72704 0x4901939: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+  n1: 72704 0x400647D: call_init.part.0 (dl-init.c:70)
+   n1: 72704 0x4006567: call_init (dl-init.c:33)
+    n1: 72704 0x4006567: _dl_init (dl-init.c:117)
+     n0: 72704 0x40202C9: ??? (in /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2)
+ n1: 4096 0x4C08BA3: _IO_file_doallocate (filedoalloc.c:101)
+  n1: 4096 0x4C17CDF: _IO_doallocbuf (genops.c:347)
+   n1: 4096 0x4C16F5F: _IO_file_overflow@@GLIBC_2.2.5 (fileops.c:744)
+    n1: 4096 0x4C156D4: _IO_new_file_xsputn (fileops.c:1243)
+     n1: 4096 0x4C156D4: _IO_file_xsputn@@GLIBC_2.2.5 (fileops.c:1196)
+      n1: 4096 0x4BFF14C: outstring_func (vfprintf-internal.c:239)
+       n1: 4096 0x4BFF14C: __vfprintf_internal (vfprintf-internal.c:1263)
+        n1: 4096 0x12B4F3: testing::internal::ColoredPrintf(testing::internal::(anonymous namespace)::GTestColor, char const*, ...) (gtest.cc:3340)
+         n1: 4096 0x12B7F9: testing::internal::PrettyUnitTestResultPrinter::OnTestIterationStart(testing::UnitTest const&, int) (gtest.cc:3468)
+          n1: 4096 0x12D542: testing::internal::TestEventRepeater::OnTestIterationStart(testing::UnitTest const&, int) (gtest.cc:3926)
+           n1: 4096 0x13B564: testing::internal::UnitTestImpl::RunAllTests() (gtest.cc:6023)
+            n1: 4096 0x15AAD7: bool testing::internal::HandleSehExceptionsInMethodIfSupported<testing::internal::UnitTestImpl, bool>(testing::internal::UnitTestImpl*, bool (testing::internal::UnitTestImpl::*)(), char const*) (gtest.cc:2664)
+             n1: 4096 0x1528EC: bool testing::internal::HandleExceptionsInMethodIfSupported<testing::internal::UnitTestImpl, bool>(testing::internal::UnitTestImpl*, bool (testing::internal::UnitTestImpl::*)(), char const*) (gtest.cc:2700)
+              n1: 4096 0x13987F: testing::UnitTest::Run() (gtest.cc:5594)
+               n1: 4096 0x113970: RUN_ALL_TESTS() (in /workspace/.build/clang-release/src/as_agent_tests)
+                n0: 4096 0x113137: main (in /workspace/.build/clang-release/src/as_agent_tests)
+ n0: 2464 in 22 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=67
+#-----------
+time=2857497
+mem_heap_B=78872
+mem_heap_extra_B=344
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=68
+#-----------
+time=2867589
+mem_heap_B=78880
+mem_heap_extra_B=360
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=69
+#-----------
+time=2871926
+mem_heap_B=78872
+mem_heap_extra_B=344
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=70
+#-----------
+time=2878113
+mem_heap_B=78896
+mem_heap_extra_B=368
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=71
+#-----------
+time=2884471
+mem_heap_B=78896
+mem_heap_extra_B=368
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=72
+#-----------
+time=2890035
+mem_heap_B=78880
+mem_heap_extra_B=360
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=73
+#-----------
+time=2893607
+mem_heap_B=78896
+mem_heap_extra_B=368
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=74
+#-----------
+time=2898339
+mem_heap_B=78896
+mem_heap_extra_B=368
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=75
+#-----------
+time=2902433
+mem_heap_B=78880
+mem_heap_extra_B=360
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=76
+#-----------
+time=2906762
+mem_heap_B=78880
+mem_heap_extra_B=360
+mem_stacks_B=0
+heap_tree=detailed
+n3: 78880 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 72704 0x4901939: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+  n1: 72704 0x400647D: call_init.part.0 (dl-init.c:70)
+   n1: 72704 0x4006567: call_init (dl-init.c:33)
+    n1: 72704 0x4006567: _dl_init (dl-init.c:117)
+     n0: 72704 0x40202C9: ??? (in /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2)
+ n1: 4096 0x4C08BA3: _IO_file_doallocate (filedoalloc.c:101)
+  n1: 4096 0x4C17CDF: _IO_doallocbuf (genops.c:347)
+   n1: 4096 0x4C16F5F: _IO_file_overflow@@GLIBC_2.2.5 (fileops.c:744)
+    n1: 4096 0x4C156D4: _IO_new_file_xsputn (fileops.c:1243)
+     n1: 4096 0x4C156D4: _IO_file_xsputn@@GLIBC_2.2.5 (fileops.c:1196)
+      n1: 4096 0x4BFF14C: outstring_func (vfprintf-internal.c:239)
+       n1: 4096 0x4BFF14C: __vfprintf_internal (vfprintf-internal.c:1263)
+        n1: 4096 0x12B4F3: testing::internal::ColoredPrintf(testing::internal::(anonymous namespace)::GTestColor, char const*, ...) (gtest.cc:3340)
+         n1: 4096 0x12B7F9: testing::internal::PrettyUnitTestResultPrinter::OnTestIterationStart(testing::UnitTest const&, int) (gtest.cc:3468)
+          n1: 4096 0x12D542: testing::internal::TestEventRepeater::OnTestIterationStart(testing::UnitTest const&, int) (gtest.cc:3926)
+           n1: 4096 0x13B564: testing::internal::UnitTestImpl::RunAllTests() (gtest.cc:6023)
+            n1: 4096 0x15AAD7: bool testing::internal::HandleSehExceptionsInMethodIfSupported<testing::internal::UnitTestImpl, bool>(testing::internal::UnitTestImpl*, bool (testing::internal::UnitTestImpl::*)(), char const*) (gtest.cc:2664)
+             n1: 4096 0x1528EC: bool testing::internal::HandleExceptionsInMethodIfSupported<testing::internal::UnitTestImpl, bool>(testing::internal::UnitTestImpl*, bool (testing::internal::UnitTestImpl::*)(), char const*) (gtest.cc:2700)
+              n1: 4096 0x13987F: testing::UnitTest::Run() (gtest.cc:5594)
+               n1: 4096 0x113970: RUN_ALL_TESTS() (in /workspace/.build/clang-release/src/as_agent_tests)
+                n0: 4096 0x113137: main (in /workspace/.build/clang-release/src/as_agent_tests)
+ n0: 2080 in 27 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=77
+#-----------
+time=2913465
+mem_heap_B=79272
+mem_heap_extra_B=376
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=78
+#-----------
+time=2916608
+mem_heap_B=79272
+mem_heap_extra_B=376
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=79
+#-----------
+time=2920068
+mem_heap_B=79272
+mem_heap_extra_B=376
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=80
+#-----------
+time=2924484
+mem_heap_B=79272
+mem_heap_extra_B=376
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=81
+#-----------
+time=2933263
+mem_heap_B=78912
+mem_heap_extra_B=368
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=82
+#-----------
+time=2937163
+mem_heap_B=78976
+mem_heap_extra_B=384
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=83
+#-----------
+time=2940889
+mem_heap_B=78943
+mem_heap_extra_B=377
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=84
+#-----------
+time=2944583
+mem_heap_B=78880
+mem_heap_extra_B=360
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=85
+#-----------
+time=2948060
+mem_heap_B=78380
+mem_heap_extra_B=252
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=86
+#-----------
+time=2951737
+mem_heap_B=77804
+mem_heap_extra_B=172
+mem_stacks_B=0
+heap_tree=detailed
+n3: 77804 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 72704 0x4901939: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30)
+  n1: 72704 0x400647D: call_init.part.0 (dl-init.c:70)
+   n1: 72704 0x4006567: call_init (dl-init.c:33)
+    n1: 72704 0x4006567: _dl_init (dl-init.c:117)
+     n0: 72704 0x40202C9: ??? (in /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2)
+ n1: 4096 0x4C08BA3: _IO_file_doallocate (filedoalloc.c:101)
+  n1: 4096 0x4C17CDF: _IO_doallocbuf (genops.c:347)
+   n1: 4096 0x4C16F5F: _IO_file_overflow@@GLIBC_2.2.5 (fileops.c:744)
+    n1: 4096 0x4C156D4: _IO_new_file_xsputn (fileops.c:1243)
+     n1: 4096 0x4C156D4: _IO_file_xsputn@@GLIBC_2.2.5 (fileops.c:1196)
+      n1: 4096 0x4BFF14C: outstring_func (vfprintf-internal.c:239)
+       n1: 4096 0x4BFF14C: __vfprintf_internal (vfprintf-internal.c:1263)
+        n1: 4096 0x12B4F3: testing::internal::ColoredPrintf(testing::internal::(anonymous namespace)::GTestColor, char const*, ...) (gtest.cc:3340)
+         n1: 4096 0x12B7F9: testing::internal::PrettyUnitTestResultPrinter::OnTestIterationStart(testing::UnitTest const&, int) (gtest.cc:3468)
+          n1: 4096 0x12D542: testing::internal::TestEventRepeater::OnTestIterationStart(testing::UnitTest const&, int) (gtest.cc:3926)
+           n1: 4096 0x13B564: testing::internal::UnitTestImpl::RunAllTests() (gtest.cc:6023)
+            n1: 4096 0x15AAD7: bool testing::internal::HandleSehExceptionsInMethodIfSupported<testing::internal::UnitTestImpl, bool>(testing::internal::UnitTestImpl*, bool (testing::internal::UnitTestImpl::*)(), char const*) (gtest.cc:2664)
+             n1: 4096 0x1528EC: bool testing::internal::HandleExceptionsInMethodIfSupported<testing::internal::UnitTestImpl, bool>(testing::internal::UnitTestImpl*, bool (testing::internal::UnitTestImpl::*)(), char const*) (gtest.cc:2700)
+              n1: 4096 0x13987F: testing::UnitTest::Run() (gtest.cc:5594)
+               n1: 4096 0x113970: RUN_ALL_TESTS() (in /workspace/.build/clang-release/src/as_agent_tests)
+                n0: 4096 0x113137: main (in /workspace/.build/clang-release/src/as_agent_tests)
+ n0: 1004 in 27 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=87
+#-----------
+time=2955085
+mem_heap_B=77552
+mem_heap_extra_B=32
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=88
+#-----------
+time=2967555
+mem_heap_B=4096
+mem_heap_extra_B=8
+mem_stacks_B=0
+heap_tree=empty
